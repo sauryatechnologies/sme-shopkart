@@ -19,7 +19,7 @@ const persistConfig = {
   key: 'root',
   keyPrefix: `${appConfig.storage.prefix}:`,
   storage,
-  whitelist: ['cart', 'wishlist'],
+  whitelist: ['cart', 'wishlist', 'orders', 'addresses'],
 }
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)
