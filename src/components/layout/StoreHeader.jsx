@@ -1,6 +1,7 @@
 
 import {
   Heart,
+  Package,
   Search,
   ShoppingCart,
   UserRound,
@@ -48,15 +49,26 @@ function StoreHeader() {
 
         {/* Account actions */}
         <nav
-          className="ml-auto flex shrink-0 items-center gap-5 sm:gap-6"
+          className="ml-auto flex shrink-0 items-center gap-4 sm:gap-6"
           aria-label="Account navigation"
         >
+          {/* Account */}
           <Link
             to="/login"
             className="hidden items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600 sm:flex"
           >
             <UserRound size={20} aria-hidden="true" />
             <span>Account</span>
+          </Link>
+
+          {/* My Orders */}
+          <Link
+            to="/orders"
+            className="flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
+            aria-label="My Orders"
+          >
+            <Package size={21} aria-hidden="true" />
+            <span className="hidden lg:inline">Orders</span>
           </Link>
 
           {/* Wishlist */}
