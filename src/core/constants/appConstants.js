@@ -5,11 +5,16 @@ export const APP_ROUTES = {
   HOME: '/',
   PRODUCTS: '/products',
   PRODUCT_DETAILS: '/products/:productId',
+  CATEGORY_DETAILS: '/categories/:categorySlug',
   CART: '/cart',
   WISHLIST: '/wishlist',
   CHECKOUT: '/checkout',
   ORDERS: '/orders',
+  ORDER_DETAILS: '/orders/:orderId',
+  ADDRESSES: '/addresses',
   PROFILE: '/profile',
+  LOGIN: '/login',
+  REGISTER: '/register',
 }
 
 export const STORAGE_KEYS = {
