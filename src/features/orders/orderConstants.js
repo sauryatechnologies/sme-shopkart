@@ -1,0 +1,35 @@
+
+export const ORDER_STATUS = {
+  PLACED: 'PLACED',
+  CONFIRMED: 'CONFIRMED',
+  SHIPPED: 'SHIPPED',
+  OUT_FOR_DELIVERY: 'OUT_FOR_DELIVERY',
+  DELIVERED: 'DELIVERED',
+  CANCELLED: 'CANCELLED',
+}
+
+export const ORDER_STATUS_LABELS = {
+  [ORDER_STATUS.PLACED]: 'Order Placed',
+  [ORDER_STATUS.CONFIRMED]: 'Confirmed',
+  [ORDER_STATUS.SHIPPED]: 'Shipped',
+  [ORDER_STATUS.OUT_FOR_DELIVERY]: 'Out for Delivery',
+  [ORDER_STATUS.DELIVERED]: 'Delivered',
+  [ORDER_STATUS.CANCELLED]: 'Cancelled',
+}
+
+export const ORDER_STATUS_STYLES = {
+  [ORDER_STATUS.PLACED]: 'bg-blue-50 text-blue-700',
+  [ORDER_STATUS.CONFIRMED]: 'bg-indigo-50 text-indigo-700',
+  [ORDER_STATUS.SHIPPED]: 'bg-violet-50 text-violet-700',
+  [ORDER_STATUS.OUT_FOR_DELIVERY]: 'bg-amber-50 text-amber-700',
+  [ORDER_STATUS.DELIVERED]: 'bg-emerald-50 text-emerald-700',
+  [ORDER_STATUS.CANCELLED]: 'bg-rose-50 text-rose-700',
+}
+
+export const ORDER_STATUS_STEPS = [
+  ORDER_STATUS.PLACED,
+  ORDER_STATUS.CONFIRMED,
+  ORDER_STATUS.SHIPPED,
+  ORDER_STATUS.OUT_FOR_DELIVERY,
+  ORDER_STATUS.DELIVERED,
+]
