@@ -3,7 +3,9 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import App from '../App.jsx'
 import StoreLayout from '../components/layout/StoreLayout.jsx'
+import CategoryPage from '../pages/CategoryPage.jsx'
 import ComingSoonPage from '../pages/ComingSoonPage.jsx'
+import ProductsPage from '../pages/ProductsPage.jsx'
 
 function AppRouter() {
   return (
@@ -14,10 +16,10 @@ function AppRouter() {
           <Route path="/" element={<App />} />
 
           {/* Shopping pages */}
-          <Route path="/products" element={<ComingSoonPage />} />
+          <Route path="/products" element={<ProductsPage />} />
           <Route
             path="/category/:categorySlug"
-            element={<ComingSoonPage />}
+            element={<CategoryPage />}
           />
           <Route
             path="/product/:productSlug"
