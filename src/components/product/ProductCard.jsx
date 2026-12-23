@@ -1,6 +1,11 @@
 
+import { useDispatch, useSelector } from 'react-redux'
 import { ArrowUpRight, Heart, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import toast from 'react-hot-toast'
+
+import { addToWishlist, removeFromWishlist } from '../../features/wishlist/wishlistSlice.js'
+import { selectIsProductInWishlist } from '../../features/wishlist/wishlistSelectors.js'
 
 const currencyFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -9,6 +14,12 @@ const currencyFormatter = new Intl.NumberFormat('en-IN', {
 })
 
 function ProductCard({ product }) {
+  const dispatch = useDispatch()
+
+  const isInWishlist = useSelector(
+    selectIsProductInWishlist(product.id),
+  )
+
   const discountPercentage =
     product.mrp > product.price
       ? Math.round(((product.mrp - product.price) / product.mrp) * 100)
@@ -16,6 +27,17 @@ function ProductCard({ product }) {
 
   const isOutOfStock = product.stock <= 0
   const productUrl = `/product/${product.slug}`
+
+  function handleWishlistToggle() {
+    if (isInWishlist) {
+      dispatch(removeFromWishlist(product.id))
+      toast.success('Removed from wishlist.')
+      return
+    }
+
+    dispatch(addToWishlist(product))
+    toast.success('Added to wishlist!')
+  }
 
   return (
     <article className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
@@ -43,12 +65,25 @@ function ProductCard({ product }) {
         {/* Wishlist */}
         <button
           type="button"
-          aria-label={`Add ${product.name} to wishlist`}
-          title="Add to wishlist"
-          onClick={(event) => event.preventDefault()}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm backdrop-blur transition hover:bg-rose-50 hover:text-rose-500"
+          aria-label={
+            isInWishlist
+              ? `Remove ${product.name} from wishlist`
+              : `Add ${product.name} to wishlist`
+          }
+          aria-pressed={isInWishlist}
+          title={isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+          onClick={handleWishlistToggle}
+          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur transition ${
+            isInWishlist
+              ? 'text-rose-500'
+              : 'text-slate-500 hover:bg-rose-50 hover:text-rose-500'
+          }`}
         >
-          <Heart size={18} aria-hidden="true" />
+          <Heart
+            size={18}
+            fill={isInWishlist ? 'currentColor' : 'none'}
+            aria-hidden="true"
+          />
         </button>
       </div>
 

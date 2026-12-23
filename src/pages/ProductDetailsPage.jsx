@@ -4,12 +4,10 @@ import {
   ArrowLeft,
   Check,
   ChevronRight,
-  Heart,
   Minus,
   Package,
   Plus,
   ShieldCheck,
-  ShoppingBag,
   Star,
   Truck,
 } from 'lucide-react'
@@ -17,6 +15,7 @@ import { Link, useParams } from 'react-router-dom'
 
 import ProductCard from '../components/product/ProductCard.jsx'
 import ProductImageGallery from '../components/product/ProductImageGallery.jsx'
+import ProductPurchaseActions from '../components/product/ProductPurchaseActions.jsx'
 import SectionHeading from '../components/common/SectionHeading.jsx'
 import {
   categoryRepository,
@@ -74,9 +73,7 @@ function ProductDetailsPage() {
         setRelatedProducts(
           allProducts
             .filter(
-              (item) =>
-                item.id !== productData.id &&
-                item.isActive,
+              (item) => item.id !== productData.id && item.isActive,
             )
             .slice(0, 4),
         )
@@ -234,13 +231,11 @@ function ProductDetailsPage() {
 
         {/* Product Details */}
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-          {/* Product Gallery */}
           <ProductImageGallery
             images={galleryImages}
             productName={product.name}
           />
 
-          {/* Product Information */}
           <div className="flex flex-col">
             <div className="mb-4 flex flex-wrap items-center gap-3">
               {product.brand && (
@@ -390,26 +385,11 @@ function ProductDetailsPage() {
               )}
             </div>
 
-            {/* Actions */}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                disabled={!isInStock}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
-              >
-                <ShoppingBag size={19} />
-                Add to Cart
-              </button>
-
-              <button
-                type="button"
-                aria-label="Add to wishlist"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-4 text-sm font-bold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
-              >
-                <Heart size={19} />
-                Wishlist
-              </button>
-            </div>
+            {/* Functional Cart and Wishlist Actions */}
+            <ProductPurchaseActions
+              product={product}
+              quantity={quantity}
+            />
 
             {/* Benefits */}
             <div className="mt-8 grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-3">
@@ -435,7 +415,6 @@ function ProductDetailsPage() {
               </div>
             </div>
 
-            {/* SKU */}
             {product.sku && (
               <p className="mt-6 text-xs text-slate-400">
                 SKU: {product.sku}

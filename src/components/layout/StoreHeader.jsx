@@ -6,8 +6,15 @@ import {
   UserRound,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useSelector } from 'react-redux'
+
+import { selectCartItemCount } from '../../features/cart/cartSelectors.js'
+import { selectWishlistItemCount } from '../../features/wishlist/wishlistSelectors.js'
 
 function StoreHeader() {
+  const cartCount = useSelector(selectCartItemCount)
+  const wishlistCount = useSelector(selectWishlistItemCount)
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
@@ -52,21 +59,41 @@ function StoreHeader() {
             <span>Account</span>
           </Link>
 
+          {/* Wishlist */}
           <Link
             to="/wishlist"
             className="flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
-            aria-label="Wishlist"
+            aria-label={`Wishlist, ${wishlistCount} saved products`}
           >
-            <Heart size={21} aria-hidden="true" />
+            <span className="relative">
+              <Heart size={21} aria-hidden="true" />
+
+              {wishlistCount > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
+                  {wishlistCount > 99 ? '99+' : wishlistCount}
+                </span>
+              )}
+            </span>
+
             <span className="hidden lg:inline">Wishlist</span>
           </Link>
 
+          {/* Cart */}
           <Link
             to="/cart"
             className="flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
-            aria-label="Shopping cart"
+            aria-label={`Shopping cart, ${cartCount} items`}
           >
-            <ShoppingCart size={21} aria-hidden="true" />
+            <span className="relative">
+              <ShoppingCart size={21} aria-hidden="true" />
+
+              {cartCount > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-bold text-white">
+                  {cartCount > 99 ? '99+' : cartCount}
+                </span>
+              )}
+            </span>
+
             <span className="hidden lg:inline">Cart</span>
           </Link>
         </nav>
