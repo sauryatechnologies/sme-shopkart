@@ -1,0 +1,71 @@
+/* ========================================
+   SME ShopKart - Animation System
+======================================== */
+
+/* Fade In */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide Up */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scale In */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Skeleton Shimmer */
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ========================================
+   Animation Utilities
+======================================== */
+
+.animate-fade-in {
+  animation: fade-in var(--duration-normal) var(--ease-standard) both;
+}
+
+.animate-slide-up {
+  animation: slide-up var(--duration-slow) var(--ease-emphasized) both;
+}
+
+.animate-scale-in {
+  animation: scale-in var(--duration-normal) var(--ease-standard) both;
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
