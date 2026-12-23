@@ -48,7 +48,7 @@ const categories = [
   {
     id: 'cat-beauty',
     name: 'Beauty & Personal Care',
-    slug: 'beauty-personal-care',
+    slug: 'beauty',
     description: 'Beauty, skincare and personal care products.',
     icon: 'sparkles',
     isActive: true,
@@ -57,7 +57,7 @@ const categories = [
   {
     id: 'cat-health',
     name: 'Health & Wellness',
-    slug: 'health-wellness',
+    slug: 'health',
     description: 'Everyday wellness and healthcare essentials.',
     icon: 'heart-pulse',
     isActive: true,
@@ -66,7 +66,7 @@ const categories = [
   {
     id: 'cat-sports',
     name: 'Sports & Fitness',
-    slug: 'sports-fitness',
+    slug: 'sports',
     description: 'Sports equipment and fitness accessories.',
     icon: 'dumbbell',
     isActive: true,
