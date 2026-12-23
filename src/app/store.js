@@ -6,6 +6,7 @@ import {
 } from 'redux-persist'
 
 import appConfig from '../core/config/appConfig.js'
+import rootReducer from './rootReducer.js'
 
 // Browser localStorage adapter for Redux Persist
 const storage = {
@@ -14,14 +15,11 @@ const storage = {
   removeItem: (key) => Promise.resolve(localStorage.removeItem(key)),
 }
 
-// Temporary root reducer.
-// Feature reducers will be registered as we implement them.
-const rootReducer = (state = {}) => state
-
 const persistConfig = {
   key: 'root',
   keyPrefix: `${appConfig.storage.prefix}:`,
   storage,
+  whitelist: ['cart', 'wishlist'],
 }
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)

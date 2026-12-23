@@ -3,10 +3,12 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import App from '../App.jsx'
 import StoreLayout from '../components/layout/StoreLayout.jsx'
+import CartPage from '../pages/CartPage.jsx'
 import CategoryPage from '../pages/CategoryPage.jsx'
 import ComingSoonPage from '../pages/ComingSoonPage.jsx'
 import ProductDetailsPage from '../pages/ProductDetailsPage.jsx'
 import ProductsPage from '../pages/ProductsPage.jsx'
+import WishlistPage from '../pages/WishlistPage.jsx'
 
 function AppRouter() {
   return (
@@ -16,20 +18,16 @@ function AppRouter() {
           <Route path="/" element={<App />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/category/:categorySlug" element={<CategoryPage />} />
+          <Route path="/product/:productSlug" element={<ProductDetailsPage />} />
 
-          {/* Product Details */}
-          <Route
-            path="/product/:productSlug"
-            element={<ProductDetailsPage />}
-          />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/wishlist" element={<WishlistPage />} />
 
           <Route path="/login" element={<ComingSoonPage />} />
           <Route path="/register" element={<ComingSoonPage />} />
           <Route path="/profile" element={<ComingSoonPage />} />
           <Route path="/orders" element={<ComingSoonPage />} />
           <Route path="/orders/:orderId" element={<ComingSoonPage />} />
-          <Route path="/wishlist" element={<ComingSoonPage />} />
-          <Route path="/cart" element={<ComingSoonPage />} />
           <Route path="/checkout" element={<ComingSoonPage />} />
           <Route path="/addresses" element={<ComingSoonPage />} />
 
