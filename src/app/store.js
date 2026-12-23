@@ -1,14 +1,22 @@
 
-import { combineReducers, configureStore } from '@reduxjs/toolkit'
+import { configureStore } from '@reduxjs/toolkit'
 import {
   persistReducer,
   persistStore,
 } from 'redux-persist'
-import storage from 'redux-persist/lib/storage'
 
 import appConfig from '../core/config/appConfig.js'
 
-const rootReducer = combineReducers({})
+// Browser localStorage adapter for Redux Persist
+const storage = {
+  getItem: (key) => Promise.resolve(localStorage.getItem(key)),
+  setItem: (key, value) => Promise.resolve(localStorage.setItem(key, value)),
+  removeItem: (key) => Promise.resolve(localStorage.removeItem(key)),
+}
+
+// Temporary root reducer.
+// Feature reducers will be registered as we implement them.
+const rootReducer = (state = {}) => state
 
 const persistConfig = {
   key: 'root',
@@ -20,7 +28,6 @@ const persistedReducer = persistReducer(persistConfig, rootReducer)
 
 export const store = configureStore({
   reducer: persistedReducer,
-
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
