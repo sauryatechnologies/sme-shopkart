@@ -5,6 +5,7 @@ import App from '../App.jsx'
 import StoreLayout from '../components/layout/StoreLayout.jsx'
 import CategoryPage from '../pages/CategoryPage.jsx'
 import ComingSoonPage from '../pages/ComingSoonPage.jsx'
+import ProductDetailsPage from '../pages/ProductDetailsPage.jsx'
 import ProductsPage from '../pages/ProductsPage.jsx'
 
 function AppRouter() {
@@ -12,21 +13,16 @@ function AppRouter() {
     <HashRouter>
       <Routes>
         <Route element={<StoreLayout />}>
-          {/* Homepage */}
           <Route path="/" element={<App />} />
-
-          {/* Shopping pages */}
           <Route path="/products" element={<ProductsPage />} />
-          <Route
-            path="/category/:categorySlug"
-            element={<CategoryPage />}
-          />
+          <Route path="/category/:categorySlug" element={<CategoryPage />} />
+
+          {/* Product Details */}
           <Route
             path="/product/:productSlug"
-            element={<ComingSoonPage />}
+            element={<ProductDetailsPage />}
           />
 
-          {/* Customer pages */}
           <Route path="/login" element={<ComingSoonPage />} />
           <Route path="/register" element={<ComingSoonPage />} />
           <Route path="/profile" element={<ComingSoonPage />} />
@@ -37,7 +33,6 @@ function AppRouter() {
           <Route path="/checkout" element={<ComingSoonPage />} />
           <Route path="/addresses" element={<ComingSoonPage />} />
 
-          {/* Unknown routes */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
