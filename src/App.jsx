@@ -1,6 +1,19 @@
 
-import { ArrowRight, BadgePercent, Headphones, ShieldCheck, Truck } from 'lucide-react'
+import {
+  ArrowRight,
+  BadgePercent,
+  Headphones,
+  ShieldCheck,
+  Truck,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
+
+import CategorySection from './components/common/CategorySection.jsx'
+import HomePageError from './components/common/HomePageError.jsx'
+import HomePageSkeleton from './components/common/HomePageSkeleton.jsx'
+import PromoBannerSection from './components/common/PromoBannerSection.jsx'
+import FeaturedProductsSection from './components/product/FeaturedProductsSection.jsx'
+import useHomePageData from './hooks/useHomePageData.js'
 
 const shoppingBenefits = [
   {
@@ -26,6 +39,23 @@ const shoppingBenefits = [
 ]
 
 function App() {
+  const {
+    categories,
+    products,
+    banners,
+    isLoading,
+    error,
+    retry,
+  } = useHomePageData()
+
+  if (isLoading) {
+    return <HomePageSkeleton />
+  }
+
+  if (error) {
+    return <HomePageError message={error} onRetry={retry} />
+  }
+
   return (
     <>
       {/* Hero section */}
@@ -33,7 +63,7 @@ function App() {
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-400/20 blur-3xl" />
         <div className="absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-violet-400/20 blur-3xl" />
 
-        <div className="relative mx-auto grid min-h-[520px] max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+        <div className="relative mx-auto grid min-h-[480px] max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
           <div className="max-w-2xl">
             <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-100 backdrop-blur-md">
               Your everyday shopping destination
@@ -54,10 +84,10 @@ function App() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 to="/products"
-                className="btn inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-blue-800 shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-blue-800 shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50"
               >
                 Start Shopping
-                <ArrowRight size={18} />
+                <ArrowRight size={18} aria-hidden="true" />
               </Link>
 
               <Link
@@ -69,7 +99,6 @@ function App() {
             </div>
           </div>
 
-          {/* Hero visual */}
           <div className="relative mx-auto flex w-full max-w-lg items-center justify-center">
             <div className="absolute h-72 w-72 rounded-full bg-white/10 blur-2xl sm:h-96 sm:w-96" />
 
@@ -145,33 +174,14 @@ function App() {
         </div>
       </section>
 
-      {/* Shopping introduction */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div>
-            <span className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-              Welcome to SME ShopKart
-            </span>
+      {/* Dynamic promotional banners */}
+      <PromoBannerSection banners={banners} />
 
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
-              One destination. Endless choices.
-            </h2>
+      {/* Dynamic categories */}
+      <CategorySection categories={categories} />
 
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
-              Explore a growing collection of products across everyday
-              shopping categories, all through one convenient platform.
-            </p>
-          </div>
-
-          <Link
-            to="/products"
-            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-blue-600 transition hover:text-blue-800"
-          >
-            Browse all products
-            <ArrowRight size={17} />
-          </Link>
-        </div>
-      </section>
+      {/* Dynamic featured products */}
+      <FeaturedProductsSection products={products} />
     </>
   )
 }
