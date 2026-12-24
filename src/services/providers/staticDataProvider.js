@@ -1,5 +1,29 @@
 
-import { banners, categories, products } from '../../data/index.js'
+import {
+  banners,
+  categories,
+  products,
+  reviews,
+} from '../../data/index.js'
+
+const REVIEWS_STORAGE_KEY = 'sme-shopkart-reviews'
+
+const getStoredReviews = () => {
+  try {
+    const storedReviews = localStorage.getItem(REVIEWS_STORAGE_KEY)
+
+    return storedReviews ? JSON.parse(storedReviews) : []
+  } catch {
+    return []
+  }
+}
+
+const saveStoredReviews = (storedReviews) => {
+  localStorage.setItem(
+    REVIEWS_STORAGE_KEY,
+    JSON.stringify(storedReviews),
+  )
+}
 
 const staticDataProvider = {
   async getCategories() {
@@ -61,6 +85,37 @@ const staticDataProvider = {
     return banners
       .filter((banner) => banner.isActive)
       .sort((a, b) => a.displayOrder - b.displayOrder)
+  },
+
+  async getReviewsByProductId(productId) {
+    const storedReviews = getStoredReviews()
+
+    return [...reviews, ...storedReviews]
+      .filter(
+        (review) =>
+          review.productId === productId &&
+          review.status === 'approved',
+      )
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() -
+          new Date(a.createdAt).getTime(),
+      )
+  },
+
+  async addReview(review) {
+    const storedReviews = getStoredReviews()
+
+    const newReview = {
+      ...review,
+      id: `review-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      status: 'approved',
+    }
+
+    saveStoredReviews([...storedReviews, newReview])
+
+    return newReview
   },
 }
 

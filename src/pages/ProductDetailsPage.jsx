@@ -16,6 +16,7 @@ import { Link, useParams } from 'react-router-dom'
 import ProductCard from '../components/product/ProductCard.jsx'
 import ProductImageGallery from '../components/product/ProductImageGallery.jsx'
 import ProductPurchaseActions from '../components/product/ProductPurchaseActions.jsx'
+import ProductReviews from '../components/reviews/ProductReviews.jsx'
 import SectionHeading from '../components/common/SectionHeading.jsx'
 import {
   categoryRepository,
@@ -255,17 +256,21 @@ function ProductDetailsPage() {
               {product.name}
             </h1>
 
-            {/* Rating */}
-            <div className="mt-4 flex flex-wrap items-center gap-3">
+            {/* Rating - Click to view reviews */}
+            <a
+              href="#product-reviews"
+              className="mt-4 inline-flex w-fit flex-wrap items-center gap-3 rounded-lg transition hover:opacity-80"
+              aria-label="View customer reviews"
+            >
               <div className="flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1.5 text-sm font-semibold text-amber-700">
                 <Star size={15} fill="currentColor" />
                 {Number(product.rating || 0).toFixed(1)}
               </div>
 
-              <span className="text-sm text-slate-500">
+              <span className="text-sm text-slate-500 underline decoration-slate-300 underline-offset-4">
                 {product.ratingCount || 0} customer reviews
               </span>
-            </div>
+            </a>
 
             {/* Price */}
             <div className="mt-7 rounded-2xl border border-slate-200 bg-white p-5">
@@ -422,6 +427,9 @@ function ProductDetailsPage() {
             )}
           </div>
         </div>
+
+        {/* Customer Reviews */}
+        <ProductReviews productId={product.id} />
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
