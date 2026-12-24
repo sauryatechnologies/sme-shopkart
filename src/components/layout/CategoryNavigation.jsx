@@ -20,12 +20,12 @@ function CategoryNavigation() {
       aria-label="Shop by category"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-7 overflow-x-auto py-3.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-6 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-7">
           {navigationItems.map((item) => (
             <Link
               key={item.path}
               to={item.path}
-              className="shrink-0 text-sm font-medium text-slate-600 transition-colors hover:text-blue-600"
+              className="shrink-0 whitespace-nowrap py-1 text-[13px] font-medium text-slate-600 transition-colors hover:text-blue-600"
             >
               {item.label}
             </Link>
