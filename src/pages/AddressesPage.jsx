@@ -15,28 +15,33 @@ import {
   setDefaultAddress,
 } from '../features/addresses/addressesSlice.js'
 
+import { selectAddresses, selectSelectedAddressId } from '../features/addresses/addressesSelectors.js'
+import { selectCurrentCustomer } from '../features/auth/authSelectors.js'
+
 function AddressesPage() {
   const dispatch = useDispatch()
 
-  const addresses = useSelector(
-    (state) => state.addresses.items || [],
-  )
-
-  const selectedAddressId = useSelector(
-    (state) => state.addresses.selectedAddressId,
-  )
+  const customer = useSelector(selectCurrentCustomer)
+  const addresses = useSelector(selectAddresses)
+  const selectedAddressId = useSelector(selectSelectedAddressId)
 
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingAddress, setEditingAddress] = useState(null)
 
   function handleAddAddress(formData) {
-    dispatch(addAddress(formData))
+    dispatch(
+      addAddress({
+        ...formData,
+        customerId: customer.id,
+      }),
+    )
     setIsFormOpen(false)
   }
 
   function handleUpdateAddress(formData) {
     dispatch(
       updateAddress({
+        customerId: customer.id,
         id: editingAddress.id,
         updates: formData,
       }),
@@ -62,7 +67,7 @@ function AddressesPage() {
     )
 
     if (confirmed) {
-      dispatch(removeAddress(id))
+      dispatch(removeAddress({ customerId: customer.id, id }))
     }
   }
 
@@ -137,11 +142,23 @@ function AddressesPage() {
                 key={address.id}
                 address={address}
                 isSelected={selectedAddressId === address.id}
-                onSelect={() => dispatch(selectAddress(address.id))}
+                onSelect={() =>
+                  dispatch(
+                    selectAddress({
+                      customerId: customer.id,
+                      id: address.id,
+                    }),
+                  )
+                }
                 onEdit={() => handleEdit(address)}
                 onRemove={() => handleRemove(address.id)}
                 onSetDefault={() =>
-                  dispatch(setDefaultAddress(address.id))
+                  dispatch(
+                    setDefaultAddress({
+                      customerId: customer.id,
+                      id: address.id,
+                    }),
+                  )
                 }
               />
             ))}

@@ -1,13 +1,15 @@
 
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-hot-toast'
 import { XCircle } from 'lucide-react'
 
 import { cancelOrder } from '../../features/orders/ordersSlice.js'
 import { ORDER_STATUS } from '../../features/orders/orderConstants.js'
+import { selectCurrentCustomer } from '../../features/auth/authSelectors.js'
 
 function OrderActions({ order }) {
   const dispatch = useDispatch()
+  const customer = useSelector(selectCurrentCustomer)
 
   const canCancel = [
     ORDER_STATUS.PLACED,
@@ -15,13 +17,24 @@ function OrderActions({ order }) {
   ].includes(order.status)
 
   function handleCancelOrder() {
+    if (!customer?.id) {
+      toast.error('Please log in to cancel this order.')
+      return
+    }
+
     const confirmed = window.confirm(
       'Are you sure you want to cancel this order?',
     )
 
     if (!confirmed) return
 
-    dispatch(cancelOrder(order.id))
+    dispatch(
+      cancelOrder({
+        customerId: customer.id,
+        orderId: order.id,
+      }),
+    )
+
     toast.success('Order cancelled successfully.')
   }
 

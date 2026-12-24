@@ -14,7 +14,11 @@ const ordersSlice = createSlice({
   reducers: {
     createOrder: {
       reducer: (state, action) => {
-        state.items.unshift(action.payload)
+        const order = action.payload
+
+        if (!order.customerId) return
+
+        state.items.unshift(order)
       },
 
       prepare: (orderData) => ({
@@ -28,10 +32,14 @@ const ordersSlice = createSlice({
     },
 
     updateOrderStatus: (state, action) => {
-      const { orderId, status } = action.payload
+      const { customerId, orderId, status } = action.payload
+
+      if (!customerId) return
 
       const order = state.items.find(
-        (item) => item.id === orderId,
+        (item) =>
+          item.id === orderId &&
+          item.customerId === customerId,
       )
 
       if (!order) return
@@ -45,8 +53,14 @@ const ordersSlice = createSlice({
     },
 
     cancelOrder: (state, action) => {
+      const { customerId, orderId } = action.payload
+
+      if (!customerId) return
+
       const order = state.items.find(
-        (item) => item.id === action.payload,
+        (item) =>
+          item.id === orderId &&
+          item.customerId === customerId,
       )
 
       if (!order) return

@@ -1,22 +1,47 @@
 
-export const selectAddresses = (state) => state.addresses.items
+import { createSelector } from '@reduxjs/toolkit'
 
-export const selectSelectedAddressId = (state) =>
-  state.addresses.selectedAddressId
+const selectAddressItems = (state) =>
+  state.addresses.items || []
 
-export const selectSelectedAddress = (state) => {
-  const addresses = selectAddresses(state)
-  const selectedAddressId = selectSelectedAddressId(state)
+const selectCurrentCustomerId = (state) =>
+  state.auth.customer?.id
 
-  return (
-    addresses.find((address) => address.id === selectedAddressId) ||
-    addresses.find((address) => address.isDefault) ||
-    null
-  )
+export const selectAddresses = createSelector(
+  [selectAddressItems, selectCurrentCustomerId],
+  (items, customerId) => {
+    if (!customerId) return []
+
+    return items.filter(
+      (address) => address.customerId === customerId,
+    )
+  },
+)
+
+export const selectSelectedAddressId = (state) => {
+  const customerId = selectCurrentCustomerId(state)
+
+  if (!customerId) return null
+
+  return state.addresses.selectedAddressIds?.[customerId] || null
 }
 
-export const selectDefaultAddress = (state) =>
-  selectAddresses(state).find((address) => address.isDefault) || null
+export const selectSelectedAddress = createSelector(
+  [selectAddresses, selectSelectedAddressId],
+  (addresses, selectedAddressId) =>
+    addresses.find(
+      (address) => address.id === selectedAddressId,
+    ) ||
+    addresses.find((address) => address.isDefault) ||
+    null,
+)
 
-export const selectAddressCount = (state) =>
-  selectAddresses(state).length
+export const selectDefaultAddress = createSelector(
+  [selectAddresses],
+  (addresses) => addresses.find((address) => address.isDefault) || null,
+)
+
+export const selectAddressCount = createSelector(
+  [selectAddresses],
+  (addresses) => addresses.length,
+)

@@ -31,6 +31,7 @@ function AppRouter() {
     <HashRouter>
       <Routes>
         <Route element={<StoreLayout />}>
+          {/* Public shopping routes */}
           <Route path="/" element={<App />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route
@@ -44,26 +45,30 @@ function AppRouter() {
 
           <Route path="/cart" element={<CartPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
 
-          <Route
-            path="/order-confirmation/:orderId"
-            element={<OrderConfirmationPage />}
-          />
-
-          <Route path="/orders" element={<OrdersPage />} />
-          <Route
-            path="/orders/:orderId"
-            element={<OrderDetailsPage />}
-          />
-
+          {/* Authentication routes */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
 
+          {/* Protected customer routes */}
           <Route element={<ProtectedRoute />}>
             <Route path="/account" element={<AccountPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/addresses" element={<AddressesPage />} />
+
+            <Route path="/checkout" element={<CheckoutPage />} />
+
+            <Route
+              path="/order-confirmation/:orderId"
+              element={<OrderConfirmationPage />}
+            />
+
+            <Route path="/orders" element={<OrdersPage />} />
+
+            <Route
+              path="/orders/:orderId"
+              element={<OrderDetailsPage />}
+            />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

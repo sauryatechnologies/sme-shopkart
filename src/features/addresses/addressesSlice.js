@@ -3,22 +3,37 @@ import { createSlice, nanoid } from '@reduxjs/toolkit'
 
 const initialState = {
   items: [],
-  selectedAddressId: null,
+  selectedAddressIds: {},
 }
 
 const addressesSlice = createSlice({
   name: 'addresses',
   initialState,
+
   reducers: {
     addAddress: {
       reducer: (state, action) => {
+        // Support older persisted Redux data.
+        state.items ||= []
+        state.selectedAddressIds ||= {}
+
         const address = { ...action.payload }
+        const { customerId } = address
+
+        if (!customerId) return
+
+        const customerAddresses = state.items.filter(
+          (item) => item.customerId === customerId,
+        )
+
         const shouldBeDefault =
-          address.isDefault || state.items.length === 0
+          address.isDefault || customerAddresses.length === 0
 
         if (shouldBeDefault) {
           state.items.forEach((item) => {
-            item.isDefault = false
+            if (item.customerId === customerId) {
+              item.isDefault = false
+            }
           })
         }
 
@@ -26,12 +41,14 @@ const addressesSlice = createSlice({
         state.items.push(address)
 
         if (shouldBeDefault) {
-          state.selectedAddressId = address.id
+          state.selectedAddressIds[customerId] = address.id
         }
       },
-      prepare: (addressData) => ({
+
+      prepare: ({ customerId, ...addressData }) => ({
         payload: {
           ...addressData,
+          customerId,
           id: `ADDR-${nanoid(8).toUpperCase()}`,
           isDefault: Boolean(addressData.isDefault),
         },
@@ -39,82 +56,130 @@ const addressesSlice = createSlice({
     },
 
     updateAddress: (state, action) => {
-      const { id, updates } = action.payload
+      state.items ||= []
+      state.selectedAddressIds ||= {}
 
-      const address = state.items.find((item) => item.id === id)
+      const { customerId, id, updates } = action.payload
+
+      if (!customerId) return
+
+      const address = state.items.find(
+        (item) => item.id === id && item.customerId === customerId,
+      )
 
       if (!address) return
 
       if (updates.isDefault === true) {
         state.items.forEach((item) => {
-          item.isDefault = false
+          if (item.customerId === customerId) {
+            item.isDefault = false
+          }
         })
       }
 
       Object.assign(address, updates)
 
-      if (updates.isDefault === false && address.isDefault === false) {
-        const fallbackAddress = state.items.find(
-          (item) => item.isDefault,
+      if (updates.isDefault === false) {
+        const hasDefault = state.items.some(
+          (item) =>
+            item.customerId === customerId && item.isDefault,
         )
 
-        if (!fallbackAddress && state.items.length > 0) {
-          state.items[0].isDefault = true
+        if (!hasDefault) {
+          const fallbackAddress = state.items.find(
+            (item) => item.customerId === customerId,
+          )
+
+          if (fallbackAddress) {
+            fallbackAddress.isDefault = true
+          }
         }
       }
     },
 
     removeAddress: (state, action) => {
-      const removedAddressId = action.payload
+      state.items ||= []
+      state.selectedAddressIds ||= {}
 
-      state.items = state.items.filter(
-        (item) => item.id !== removedAddressId,
+      const { customerId, id } = action.payload
+
+      if (!customerId) return
+
+      const addressExists = state.items.some(
+        (item) => item.id === id && item.customerId === customerId,
       )
 
-      if (state.selectedAddressId === removedAddressId) {
-        state.selectedAddressId = null
+      if (!addressExists) return
+
+      state.items = state.items.filter(
+        (item) =>
+          !(item.id === id && item.customerId === customerId),
+      )
+
+      if (state.selectedAddressIds[customerId] === id) {
+        delete state.selectedAddressIds[customerId]
       }
 
-      if (state.items.length === 0) {
-        state.selectedAddressId = null
+      const customerAddresses = state.items.filter(
+        (item) => item.customerId === customerId,
+      )
+
+      if (customerAddresses.length === 0) {
+        delete state.selectedAddressIds[customerId]
         return
       }
 
-      if (!state.items.some((item) => item.isDefault)) {
-        state.items[0].isDefault = true
+      if (!customerAddresses.some((item) => item.isDefault)) {
+        customerAddresses[0].isDefault = true
       }
 
-      if (!state.selectedAddressId) {
-        const defaultAddress = state.items.find(
+      if (!state.selectedAddressIds[customerId]) {
+        const defaultAddress = customerAddresses.find(
           (item) => item.isDefault,
         )
 
-        state.selectedAddressId = defaultAddress.id
+        state.selectedAddressIds[customerId] = defaultAddress.id
       }
     },
 
     selectAddress: (state, action) => {
+      state.items ||= []
+      state.selectedAddressIds ||= {}
+
+      const { customerId, id } = action.payload
+
+      if (!customerId) return
+
       const addressExists = state.items.some(
-        (item) => item.id === action.payload,
+        (item) => item.id === id && item.customerId === customerId,
       )
 
       if (addressExists) {
-        state.selectedAddressId = action.payload
+        state.selectedAddressIds[customerId] = id
       }
     },
 
     setDefaultAddress: (state, action) => {
+      state.items ||= []
+      state.selectedAddressIds ||= {}
+
+      const { customerId, id } = action.payload
+
+      if (!customerId) return
+
       const addressExists = state.items.some(
-        (item) => item.id === action.payload,
+        (item) => item.id === id && item.customerId === customerId,
       )
 
       if (!addressExists) return
 
       state.items.forEach((item) => {
-        item.isDefault = item.id === action.payload
+        if (item.customerId === customerId) {
+          item.isDefault = item.id === id
+        }
       })
 
-      state.selectedAddressId = action.payload
+      state.selectedAddressIds[customerId] = id
     },
   },
 })
