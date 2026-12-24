@@ -23,6 +23,7 @@ import {
   selectSelectedAddress,
 } from '../features/addresses/addressesSelectors.js'
 
+import { selectCurrentCustomer } from '../features/auth/authSelectors.js'
 import { selectCartItems } from '../features/cart/cartSelectors.js'
 import { clearCart } from '../features/cart/cartSlice.js'
 import { createOrder } from '../features/orders/ordersSlice.js'
@@ -33,6 +34,7 @@ function CheckoutPage() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
 
+  const customer = useSelector(selectCurrentCustomer)
   const cartItems = useSelector(selectCartItems)
   const addresses = useSelector(selectAddresses)
   const selectedAddress = useSelector(selectSelectedAddress)
@@ -50,6 +52,7 @@ function CheckoutPage() {
     if (editingAddressId) {
       dispatch(
         updateAddress({
+          customerId: customer.id,
           id: editingAddressId,
           updates: addressData,
         }),
@@ -57,7 +60,13 @@ function CheckoutPage() {
 
       toast.success('Address updated successfully.')
     } else {
-      dispatch(addAddress(addressData))
+      dispatch(
+        addAddress({
+          ...addressData,
+          customerId: customer.id,
+        }),
+      )
+
       toast.success('Address added successfully.')
     }
 
@@ -76,11 +85,23 @@ function CheckoutPage() {
   }
 
   function handleRemoveAddress(addressId) {
-    dispatch(removeAddress(addressId))
+    dispatch(
+      removeAddress({
+        customerId: customer.id,
+        id: addressId,
+      }),
+    )
+
     toast.success('Address removed successfully.')
   }
 
   function handlePlaceOrder() {
+    if (!customer?.id) {
+      toast.error('Please log in to place your order.')
+      navigate('/login')
+      return
+    }
+
     if (cartItems.length === 0) {
       toast.error('Your cart is empty.')
       return
@@ -112,6 +133,7 @@ function CheckoutPage() {
     const totalAmount = subtotal + DELIVERY_CHARGE
 
     const orderData = {
+      customerId: customer.id,
       items: cartItems.map((item) => ({ ...item })),
       address: { ...selectedAddress },
       paymentMethod,
@@ -161,7 +183,6 @@ function CheckoutPage() {
   return (
     <div className="min-h-screen bg-slate-50/60">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        {/* Heading */}
         <div className="mb-8">
           <Link
             to="/cart"
@@ -181,9 +202,7 @@ function CheckoutPage() {
         </div>
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
-          {/* Checkout Details */}
           <div className="space-y-8 lg:col-span-2">
-            {/* Delivery Address */}
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -251,14 +270,24 @@ function CheckoutPage() {
                       address={address}
                       isSelected={selectedAddress?.id === address.id}
                       onSelect={() =>
-                        dispatch(selectAddress(address.id))
+                        dispatch(
+                          selectAddress({
+                            customerId: customer.id,
+                            id: address.id,
+                          }),
+                        )
                       }
                       onEdit={() => handleEditAddress(address)}
                       onRemove={() =>
                         handleRemoveAddress(address.id)
                       }
                       onSetDefault={() =>
-                        dispatch(setDefaultAddress(address.id))
+                        dispatch(
+                          setDefaultAddress({
+                            customerId: customer.id,
+                            id: address.id,
+                          }),
+                        )
                       }
                     />
                   ))}
@@ -266,7 +295,6 @@ function CheckoutPage() {
               )}
             </section>
 
-            {/* Payment Method */}
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <h2 className="text-lg font-bold text-slate-900">
                 Payment Method
@@ -289,7 +317,6 @@ function CheckoutPage() {
               )}
             </section>
 
-            {/* Product Review */}
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <h2 className="text-lg font-bold text-slate-900">
                 Order Items
@@ -330,7 +357,6 @@ function CheckoutPage() {
             </section>
           </div>
 
-          {/* Order Summary */}
           <div className="lg:sticky lg:top-28">
             <OrderSummary
               items={cartItems}
