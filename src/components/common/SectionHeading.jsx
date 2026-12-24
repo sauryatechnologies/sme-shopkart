@@ -8,6 +8,7 @@ function SectionHeading({
   description,
   actionLabel,
   actionTo,
+  rightContent,
   align = 'left',
 }) {
   const isCentered = align === 'center'
@@ -18,7 +19,7 @@ function SectionHeading({
         isCentered ? 'text-center sm:flex-col sm:items-center' : ''
       }`}
     >
-      <div className={isCentered ? 'max-w-2xl' : 'max-w-2xl'}>
+      <div className="max-w-2xl">
         {eyebrow && (
           <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
             {eyebrow}
@@ -36,7 +37,13 @@ function SectionHeading({
         )}
       </div>
 
-      {actionLabel && actionTo && (
+      {!isCentered && rightContent && (
+        <div className="flex shrink-0 items-center gap-2">
+          {rightContent}
+        </div>
+      )}
+
+      {!rightContent && actionLabel && actionTo && (
         <Link
           to={actionTo}
           className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-blue-600 transition hover:text-blue-800"
