@@ -22,6 +22,7 @@ import {
   categoryRepository,
   productRepository,
 } from '../services/repositories/index.js'
+import { addRecentlyViewedProduct } from '../features/recentlyViewed/recentlyViewedUtils.js'
 
 const currencyFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -61,6 +62,7 @@ function ProductDetailsPage() {
         }
 
         setProduct(productData)
+        addRecentlyViewedProduct(productData)
 
         const [categoryData, allProducts] = await Promise.all([
           categoryRepository.getById(productData.categoryId),
