@@ -14,6 +14,7 @@ import HomePageSkeleton from './components/common/HomePageSkeleton.jsx'
 import PromoBannerSection from './components/common/PromoBannerSection.jsx'
 import FeaturedProductsSection from './components/product/FeaturedProductsSection.jsx'
 import useHomePageData from './hooks/useHomePageData.js'
+import RecentlyViewedSection from './components/product/RecentlyViewedSection.jsx'
 
 const shoppingBenefits = [
   {
@@ -182,6 +183,8 @@ function App() {
 
       {/* Dynamic featured products */}
       <FeaturedProductsSection products={products} />
+
+      <RecentlyViewedSection />
     </>
   )
 }
